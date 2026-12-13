@@ -63,7 +63,7 @@
   /* ---------- firebase ---------- */
   function boot() {
     if (!HAS_CFG) return;
-    firebase.initializeApp(CFG);
+    if (!firebase.apps.length) firebase.initializeApp(CFG);
     db = firebase.firestore();
     auth = firebase.auth();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
