@@ -53,6 +53,19 @@
     try { localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(v)); } catch (e) { /* الكاش اختياري */ }
   }
 
+  var TOOLS_CACHE_KEY = "twins_tools_v1";
+  var toolsLoaded = false;
+
+  function readToolsCache() {
+    try {
+      var v = JSON.parse(localStorage.getItem(TOOLS_CACHE_KEY) || "null");
+      return Array.isArray(v) ? v : null;
+    } catch (e) { return null; }
+  }
+  function writeToolsCache(list) {
+    try { localStorage.setItem(TOOLS_CACHE_KEY, JSON.stringify(list || [])); } catch (e) { /* الكاش اختياري */ }
+  }
+
   function shade(hex, amt) {
     var n = parseInt(hex.slice(1), 16);
     var r = Math.min(255, Math.max(0, (n >> 16) + amt));
@@ -259,6 +272,8 @@
     return Promise.all(tasks.concat([contactTask, settingsTask, plansTask, serverSettingsTask])).then(function () {
       return resolveToolFiles();
     }).then(function () {
+      toolsLoaded = true;
+      writeToolsCache(D.tools || []);
       renderAll();
       applySettings(D.settings);
       try { document.dispatchEvent(new Event("twins:data")); } catch (e) {}
@@ -498,6 +513,14 @@
     });
 
     list = list.slice().sort(function (a, b) { return (b.image ? 1 : 0) - (a.image ? 1 : 0); });
+
+    if (!list.length && !toolsLoaded && !toolQuery && currentToolFilter === "all") {
+      var sk = "";
+      for (var k = 0; k < 6; k++) sk += '<article class="tool-card tool-skeleton" aria-hidden="true"><div class="sk-line sk-img"></div><div class="sk-line"></div><div class="sk-line sk-short"></div></article>';
+      grid.innerHTML = sk;
+      if (empty) empty.hidden = true;
+      return;
+    }
 
     grid.innerHTML = list.map(function (t) {
       var file = safeHref(t.file, "#");
@@ -873,6 +896,8 @@
   }
 
   applyAuthGate();
+  var cachedTools = readToolsCache();
+  if (cachedTools && cachedTools.length) D.tools = cachedTools;
   var cachedSettings = readSettingsCache();
   if (cachedSettings && typeof cachedSettings === "object") D.settings = cachedSettings;
   renderAll();

@@ -28,3 +28,11 @@
 @media (prefers-reduced-motion: reduce) {
   .tool-card, .hero-actions .btn-primary { transition: none; }
 }
+
+/* skeleton أثناء تحميل الأدوات */
+.tool-skeleton{min-height:210px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end}
+.tool-skeleton .sk-line{height:14px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.14),rgba(255,255,255,.05));background-size:200% 100%;animation:twSk 1.2s linear infinite}
+.tool-skeleton .sk-img{height:110px}
+.tool-skeleton .sk-short{width:55%}
+@keyframes twSk{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.tool-skeleton .sk-line{animation:none}}
