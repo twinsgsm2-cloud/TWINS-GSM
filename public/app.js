@@ -490,10 +490,14 @@
     if (!grid) return;
 
     var list = (D.tools || []).filter(function (t) {
+      // أدوات تجريبية قديمة (ملفات tools/ مش موجودة) — منخبيها
+      if (/^tools\//i.test(String(t.file || ""))) return false;
       var okCat = currentToolFilter === "all" || t.category === currentToolFilter;
       var text = [t.name, t.desc, t.tag].join(" ").toLowerCase();
       return okCat && text.indexOf(toolQuery) !== -1;
     });
+
+    list = list.slice().sort(function (a, b) { return (b.image ? 1 : 0) - (a.image ? 1 : 0); });
 
     grid.innerHTML = list.map(function (t) {
       var file = safeHref(t.file, "#");

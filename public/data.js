@@ -54,15 +54,8 @@ window.TWINS_DATA = {
     { id: "other", label: "أجهزة أخرى" }
   ],
 
-  // ملاحظة: ملفات tools/ الحالية تجريبية — استبدلها بأدواتك الحقيقية بنفس الأسماء.
-  tools: [
-    { name: "TWINS FRP Helper", category: "frp", desc: "أداة مساعدة لتخطي حسابات Google على أجهزة مختارة.", version: "v2.4", size: "18 MB", tag: "الأكثر تحميلاً", hot: true, file: "tools/twins-frp-helper.zip" },
-    { name: "TWINS IMEI Fix Kit", category: "network", desc: "حزمة تشخيص وإصلاح مشاكل السيريال والشبكة.", version: "v1.8", size: "12 MB", tag: "محدث", hot: true, file: "tools/twins-imei-fix-kit.zip" },
-    { name: "TWINS Flash Guide", category: "flash", desc: "دليل تفليش الرومات الرسمية الخطوة بخطوة مع ملاحظات الأمان.", version: "v3.1", size: "2 MB", tag: "دليل", hot: false, file: "tools/twins-flash-guide.zip" },
-    { name: "TWINS CSC Changer", category: "network", desc: "أداة لتغيير التوجيه وتفعيل ترددات الشبكات العربية.", version: "v1.2", size: "9 MB", tag: "جديد", hot: false, file: "tools/twins-csc-changer.zip" },
-    { name: "TWINS Boot Rescue", category: "flash", desc: "سكربت إنقاذ للأجهزة العالقة على الشعار والريستارت التلقائي.", version: "v1.0", size: "6 MB", tag: "تجريبي", hot: false, file: "tools/twins-boot-rescue.zip" },
-    { name: "TWINS Device Checker", category: "frp", desc: "فحص سريع لحالة الجهاز والحمايات قبل البدء.", version: "v2.0", size: "4 MB", tag: "خفيف", hot: false, file: "tools/twins-device-checker.zip" }
-  ],
+  // الأدوات الحقيقية بتتضاف من لوحة التحكم (Firestore).
+  tools: [],
 
   toolCategories: [
     { id: "all", label: "كل الأدوات" },
